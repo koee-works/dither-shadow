@@ -1,0 +1,62 @@
+{
+  "name": "dither-shadow",
+  "version": "0.3.0",
+  "description": "Dithered box shadows for the web. Configured in CSS, baked to a bitmap once.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/koee-works/dither-shadow.git"
+  },
+  "type": "module",
+  "main": "./dist/dither-shadow.cjs",
+  "module": "./dist/dither-shadow.mjs",
+  "types": "./types/index.d.ts",
+  "unpkg": "./dist/dither-shadow.js",
+  "jsdelivr": "./dist/dither-shadow.js",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/dither-shadow.mjs",
+      "require": "./dist/dither-shadow.cjs",
+      "default": "./dist/dither-shadow.js"
+    },
+    "./dither-shadow.css": "./dist/dither-shadow.css",
+    "./css": "./dist/dither-shadow.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "src",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./dist/dither-shadow.js",
+    "*.css"
+  ],
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:golden": "node --test test/golden.test.js",
+    "prepublishOnly": "node build.js && node --test \"test/*.test.js\"",
+    "test:update": "UPDATE_GOLDENS=1 node --test test/golden.test.js"
+  },
+  "keywords": [
+    "dither",
+    "shadow",
+    "box-shadow",
+    "atkinson",
+    "floyd-steinberg",
+    "bayer",
+    "1-bit",
+    "pixel",
+    "css"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}

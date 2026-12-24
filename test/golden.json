@@ -1,0 +1,173 @@
+{
+  "card-atkinson": {
+    "bitmap": "344x216",
+    "grid": "115x72",
+    "pixels": "344x216",
+    "insets": "-24,-38,-52,-38",
+    "type": "outset",
+    "coverage": 0.1869,
+    "hash": "2d1b5a36008db38bebf59b5f5f732985"
+  },
+  "button-small": {
+    "bitmap": "128x58",
+    "grid": "64x29",
+    "pixels": "128x58",
+    "insets": "-7,-12,-17,-12",
+    "type": "outset",
+    "coverage": 0.1767,
+    "hash": "1adcda1334c544feb2453d7e310da9f6"
+  },
+  "algo-floyd": {
+    "bitmap": "256x156",
+    "grid": "86x52",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2218,
+    "hash": "6a95f541ecb1f20493eb8a2f58985a6d"
+  },
+  "algo-bayer4": {
+    "bitmap": "256x156",
+    "grid": "86x52",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2429,
+    "hash": "3c98825e1ffeb77fea2ef5e813907752"
+  },
+  "algo-bayer8": {
+    "bitmap": "256x156",
+    "grid": "86x52",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2267,
+    "hash": "016652ccb5d6e6893cf4bb56ef18e80f"
+  },
+  "algo-blue": {
+    "bitmap": "256x156",
+    "grid": "86x52",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2258,
+    "hash": "0ad8bc7ec7f1c7896e9a75ae98f142ea"
+  },
+  "algo-white": {
+    "bitmap": "256x156",
+    "grid": "86x52",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2159,
+    "hash": "48d8ad4f6b1e1de65921d5977827f414"
+  },
+  "algo-lines": {
+    "bitmap": "256x156",
+    "grid": "128x78",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2278,
+    "hash": "760b423f4d2d3de84e283bc9f671a1f4"
+  },
+  "algo-halftone": {
+    "bitmap": "256x156",
+    "grid": "128x78",
+    "pixels": "256x156",
+    "insets": "-16,-28,-40,-28",
+    "type": "outset",
+    "coverage": 0.2978,
+    "hash": "1e0c0b32bb3df8e3dffb13428e821209"
+  },
+  "per-corner": {
+    "bitmap": "244x104",
+    "grid": "122x52",
+    "pixels": "244x104",
+    "insets": "-12,-22,-32,-22",
+    "type": "outset",
+    "coverage": 0.1784,
+    "hash": "ae83e0be8360189ca390a8eea600fe52"
+  },
+  "circle": {
+    "bitmap": "128x128",
+    "grid": "64x64",
+    "pixels": "128x128",
+    "insets": "-14,-24,-34,-24",
+    "type": "outset",
+    "coverage": 0.1245,
+    "hash": "910fd345f26309535946357e71940ab9"
+  },
+  "levels-4": {
+    "bitmap": "208x128",
+    "grid": "70x43",
+    "pixels": "208x128",
+    "insets": "-12,-24,-36,-24",
+    "type": "outset",
+    "coverage": 0,
+    "hash": "34dbf93d187108c047e3b0ccf28592ea"
+  },
+  "spread-negative": {
+    "bitmap": "248x128",
+    "grid": "83x43",
+    "pixels": "248x128",
+    "insets": "-12,-24,-36,-24",
+    "type": "outset",
+    "coverage": 0.1454,
+    "hash": "9fecbf22352489cd87e4baede87be79f"
+  },
+  "offset-x": {
+    "bitmap": "212x132",
+    "grid": "106x66",
+    "pixels": "212x132",
+    "insets": "-14,-12,-38,-40",
+    "type": "outset",
+    "coverage": 0.1755,
+    "hash": "ee58edbf68ad9ace3c86206214135b4d"
+  },
+  "inset-basic": {
+    "bitmap": "240x90",
+    "grid": "120x45",
+    "pixels": "240x90",
+    "insets": "0,0,0,0",
+    "type": "inset",
+    "coverage": 0.0511,
+    "hash": "895e51c6fa88eb065f5f6f8bce2831dc"
+  },
+  "inset-spread": {
+    "bitmap": "240x90",
+    "grid": "120x45",
+    "pixels": "240x90",
+    "insets": "0,0,0,0",
+    "type": "inset",
+    "coverage": 0.0856,
+    "hash": "6b5b7b991c600a46bb15ec9dbaf13e37"
+  },
+  "pixel-1-fine": {
+    "bitmap": "156x96",
+    "grid": "156x96",
+    "pixels": "156x96",
+    "insets": "-10,-18,-26,-18",
+    "type": "outset",
+    "coverage": 0.1823,
+    "hash": "53fc8201ea200459f26fe3bf92915f64"
+  },
+  "gamma-high": {
+    "bitmap": "220x140",
+    "grid": "74x47",
+    "pixels": "220x140",
+    "insets": "-18,-30,-42,-30",
+    "type": "outset",
+    "coverage": 0.1496,
+    "hash": "8125fb133454a4678e5ca60cdcdd0237"
+  },
+  "per-corner-flat": {
+    "bitmap": "244x104",
+    "grid": "122x52",
+    "pixels": "244x104",
+    "insets": "-12,-22,-32,-22",
+    "type": "outset",
+    "coverage": 0.1762,
+    "hash": "fa4986470d2bea3a1d3893aa98d3db4f"
+  }
+}
