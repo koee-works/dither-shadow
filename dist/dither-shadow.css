@@ -1,0 +1,122 @@
+/*!
+ * dither-shadow v0.1.0 — stylesheet
+ *
+ * All painting happens here. The script only computes the bitmap and writes
+ * the private --ds-_* properties that these rules consume.
+ *
+ * Authoring surface (set these on any element, they cascade):
+ *
+ *   --ds-offset-x   px     horizontal offset                 default 0
+ *   --ds-offset-y   px     vertical offset                   default 12px
+ *   --ds-blur       px     falloff distance past the shape    default 32px
+ *   --ds-spread     px     grow (+) or shrink (-) the shape   default 0
+ *   --ds-radius     px     corner radius; omit to inherit the element's own
+ *   --ds-pixel      px     dither cell size                   default 3px
+ *   --ds-strength   0-1    peak shadow density               default 0.35
+ *   --ds-levels     2-8    alpha steps; 2 = pure on/off dots  default 2
+ *   --ds-gamma      1-4    falloff curve exponent             default 2
+ *   --ds-algorithm  atkinson | floyd | bayer4 | bayer8 | blue | white
+ *                   | lines | halftone
+ *   --ds-screen     cells  line / dot spacing (lines, halftone) default 6
+ *   --ds-angle      deg    screen angle (lines, halftone)       default 45
+ *   --ds-color      any CSS color, alpha respected            default black
+ */
+
+:root {
+  --ds-offset-x: 0px;
+  --ds-offset-y: 12px;
+  --ds-blur: 32px;
+  --ds-spread: 0px;
+  --ds-pixel: 3px;
+  --ds-strength: 0.35;
+  --ds-levels: 2;
+  --ds-gamma: 2;
+  --ds-algorithm: atkinson;
+  --ds-screen: 6;
+  --ds-angle: 45;
+  --ds-color: #000000;
+}
+
+/* The host must stay out of the way: `position: relative` with no z-index
+   keeps it a non-stacking-context, which is what lets the ::before layer
+   paint behind the host's own background. Giving the host a transform,
+   filter, opacity below 1, or an explicit z-index will pull the shadow in
+   front of it.
+
+   The other half of the same rule: the shadow paints into the negative
+   layer of the nearest ANCESTOR stacking context, so any ancestor with its
+   own opaque background in between will cover it. Give that ancestor
+   `isolation: isolate` and the shadow is contained inside it, above its
+   background. A plain page background on <body> does not need this. */
+[data-dither-shadow] {
+  position: relative;
+}
+
+[data-dither-shadow]::before {
+  content: "";
+  position: absolute;
+  top: var(--ds-_top, 0px);
+  right: var(--ds-_right, 0px);
+  bottom: var(--ds-_bottom, 0px);
+  left: var(--ds-_left, 0px);
+  background-image: var(--ds-_img, none);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* An inset shadow cannot use that layer: it paints at z-index -1, behind
+   the element's own background, so an inner shadow would be buried by it.
+   As a background image on the element it lands where it belongs —
+   above the background colour, below the content — with no pseudo-element
+   and no stacking context to arrange.
+
+   Two consequences: the host's own `background-image` is taken over by the
+   shadow, and `image-rendering` is inherited, so content images inside the
+   host render nearest-neighbour unless they set their own value. */
+[data-dither-shadow][data-ds-type="inset"] {
+  background-image: var(--ds-_img, none);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+
+[data-dither-shadow][data-ds-type="inset"]::before {
+  display: none;
+}
+
+/* Opt out without removing the attribute. */
+[data-dither-shadow="off"]::before {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ *
+ * Print
+ *
+ * A blurred shadow prints badly: the printer has no grey, so it halftones
+ * the gradient and the result turns to mud. A dithered shadow is already
+ * one bit, so it survives — it is the same kind of thing a printer would
+ * have made anyway, at a size that was chosen rather than guessed.
+ *
+ * The one obstacle is that browsers drop background images when printing
+ * unless asked not to, and this shadow is a background image either way.
+ * `print-color-adjust: exact` is that request.
+ * ------------------------------------------------------------------ */
+@media print {
+  [data-dither-shadow]::before,
+  [data-dither-shadow][data-ds-type="inset"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* `--ds-print: off` on the element, for shadows not worth the ink. */
+  [data-dither-shadow][data-ds-print="off"]::before {
+    display: none;
+  }
+  [data-dither-shadow][data-ds-print="off"][data-ds-type="inset"] {
+    background-image: none;
+  }
+}
+
